@@ -1,0 +1,26 @@
+{
+  "name": "minio-studio-walkthrough",
+  "version": "1.0.0",
+  "description": "Minio Studio landing page walkthrough video",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render WalkthroughComposition out/walkthrough.mp4",
+    "preview": "remotion preview WalkthroughComposition"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.460",
+    "@remotion/player": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@puppeteer/browsers": "^2.13.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "^5.5.0"
+  }
+}

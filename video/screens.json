@@ -1,0 +1,39 @@
+{
+  "projectName": "Minio Studio — Creative Agency Landing Page",
+  "screens": [
+    {
+      "id": "v1",
+      "title": "V1: Minio Studio | Creative Agency Landing Page",
+      "imagePath": "assets/screens/screen-v1-full.png",
+      "width": 2560,
+      "height": 12148,
+      "sections": [
+        { "name": "Hero", "yStart": 0, "yEnd": 1600, "duration": 90, "description": "Bold editorial hero with oversized 'creative' pink typography over yellow highlight block, asymmetric layout with team photo" },
+        { "name": "Client Logos", "yStart": 1600, "yEnd": 2400, "duration": 60, "description": "Full-width black section with white client logo strip" },
+        { "name": "Featured Work", "yStart": 2400, "yEnd": 4200, "duration": 90, "description": "'THE WORK.' section with colorful campaign card grid" },
+        { "name": "Campaign Spotlight", "yStart": 4200, "yEnd": 5600, "duration": 75, "description": "Full-yellow campaign banner with diagonal stripes" },
+        { "name": "Blog / Insights", "yStart": 5600, "yEnd": 7200, "duration": 75, "description": "Editorial blog cards with 'GET TO KNOW US!' heading" },
+        { "name": "Press / Media", "yStart": 7200, "yEnd": 8200, "duration": 60, "description": "Black section with featured publication logos" },
+        { "name": "Contact", "yStart": 8200, "yEnd": 10000, "duration": 90, "description": "Full-yellow 'CONTACT US!' section with form" },
+        { "name": "Footer", "yStart": 10000, "yEnd": 12148, "duration": 60, "description": "Black footer with yellow logo and social links" }
+      ]
+    },
+    {
+      "id": "v2",
+      "title": "V2: Minio Studio Landing Page",
+      "imagePath": "assets/screens/screen-v2-full.png",
+      "width": 2560,
+      "height": 11592,
+      "sections": [
+        { "name": "Hero", "yStart": 0, "yEnd": 1500, "duration": 90, "description": "Bold hero with creative agency messaging and CTA" },
+        { "name": "Client Logos", "yStart": 1500, "yEnd": 2200, "duration": 60, "description": "Client logo strip on dark background" },
+        { "name": "Featured Work", "yStart": 2200, "yEnd": 4000, "duration": 90, "description": "'THE WORK.' campaign card showcase" },
+        { "name": "Campaign Spotlight", "yStart": 4000, "yEnd": 5400, "duration": 75, "description": "Featured campaign banner" },
+        { "name": "Blog / Insights", "yStart": 5400, "yEnd": 7000, "duration": 75, "description": "Insights and articles section" },
+        { "name": "Press / Media", "yStart": 7000, "yEnd": 8000, "duration": 60, "description": "Press features section" },
+        { "name": "Contact", "yStart": 8000, "yEnd": 9800, "duration": 90, "description": "Contact form section" },
+        { "name": "Footer", "yStart": 9800, "yEnd": 11592, "duration": 60, "description": "Footer with links and copyright" }
+      ]
+    }
+  ]
+}
