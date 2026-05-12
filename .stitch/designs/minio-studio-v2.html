@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minio Studio | CREATIVE.AGENCY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800;900&amp;family=Inter:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .grain-on-dark {
+            position: relative;
+        }
+        .grain-on-dark::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .hard-shadow-pink:hover {
+            box-shadow: 8px 8px 0px 0px #b40065;
+            transform: translate(-4px, -4px);
+        }
+        .hard-shadow-black {
+            box-shadow: 6px 6px 0px 0px #1f1b10;
+        }
+        .diagonal-stripes {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.1) 20px, rgba(255,255,255,0.1) 40px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#fcf3e0",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#f9f0dd",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002022",
+                    "primary": "#705d00",
+                    "on-surface-variant": "#ffffff",
+                    "on-primary-container": "#705d00",
+                    "surface-container-high": "#f0e7d5",
+                    "tertiary": "#00696f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#8d004e",
+                    "secondary": "#b40065",
+                    "background": "#fff8ef",
+                    "surface-bright": "#fff8ef",
+                    "inverse-surface": "#343024",
+                    "tertiary-fixed": "#70f6ff",
+                    "on-surface": "#1f1b10",
+                    "on-tertiary-fixed-variant": "#004f53",
+                    "on-tertiary-container": "#00696f",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container-highest": "#eae2cf",
+                    "outline-variant": "#d0c6ab",
+                    "inverse-primary": "#e9c400",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb0ca",
+                    "surface": "#ffffff",
+                    "on-primary-fixed": "#221b00",
+                    "on-secondary-fixed": "#3e001f",
+                    "surface-dim": "#e1d9c7",
+                    "surface-tint": "#705d00",
+                    "surface-container": "#f6edda",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#544600",
+                    "border-bold": "#1a1a1a",
+                    "primary-container": "#ffd600",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#ffe170",
+                    "surface-variant": "#eae2cf",
+                    "tertiary-container": "#00f0fc",
+                    "on-background": "#1f1b10",
+                    "secondary-fixed": "#ffd9e3",
+                    "secondary-container": "#e10080",
+                    "tertiary-fixed-dim": "#00dce7",
+                    "primary-fixed-dim": "#e9c400",
+                    "outline": "#7f775f",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "64px",
+                    "xl": "128px",
+                    "md": "32px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "sm": "16px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["DM Sans"],
+                    "display-lg": ["DM Sans"],
+                    "body-md": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "headline-lg": ["DM Sans"],
+                    "display-lg-mobile": ["DM Sans"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "1.1", "fontWeight": "800"}],
+                    "display-lg": ["84px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Section 1: Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-background border-b-2 border-on-surface">
+<nav class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full">
+<div class="font-headline-md text-headline-md font-extrabold tracking-tighter text-on-surface">
+                CREATIVE.AGENCY
+            </div>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-label-bold text-label-bold text-primary border-b-2 border-primary active:translate-y-0.5 transition-all" href="#">Work</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-secondary transition-colors" href="#">Services</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-secondary transition-colors" href="#">Insights</a>
+<a class="font-label-bold text-label-bold text-on-surface hover:text-secondary transition-colors" href="#">Contact</a>
+</div>
+<div class="font-label-bold text-label-bold text-on-surface cursor-pointer">
+                EN/JP
+            </div>
+</nav>
+</header>
+<!-- Floating Decor Elements (Scattered) -->
+<div class="fixed inset-0 pointer-events-none z-10 overflow-hidden">
+<div class="absolute top-[15%] left-[2%] text-secondary opacity-40 rotate-12">
+<span class="material-symbols-outlined text-[64px]" style="font-variation-settings: 'FILL' 1;">change_history</span>
+</div>
+<div class="absolute bottom-[20%] right-[5%] text-primary-container opacity-40 -rotate-45">
+<span class="material-symbols-outlined text-[80px]" style="font-variation-settings: 'FILL' 1;">circle</span>
+</div>
+<div class="absolute top-[60%] left-[85%] text-secondary opacity-30">
+<span class="material-symbols-outlined text-[100px]">gesture</span>
+</div>
+<div class="absolute top-[40%] left-[5%] text-primary opacity-20">
+<span class="material-symbols-outlined text-[48px]">south_east</span>
+</div>
+</div>
+<main class="relative">
+<!-- Section 2: Hero Section -->
+<section class="pt-xl pb-lg px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center min-h-[921px]">
+<div class="md:col-span-7 flex flex-col items-start gap-md">
+<span class="font-label-bold text-label-bold uppercase tracking-widest text-on-surface-variant bg-on-surface px-2 py-1">IF YOU'RE LOOKING FOR A</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-[0.9]">
+<span class="bg-primary-container text-on-surface px-4 inline-block transform -rotate-1">CREATIVE</span><br/>
+<span class="text-on-surface">AGENCY THAT ACTUALLY GIVES A DAMN.</span>
+</h1>
+<p class="font-body-lg text-body-lg max-w-lg mt-sm">
+                    We bridge the gap between high-end editorial aesthetics and raw street-level energy. For brands that refuse to settle for the mundane.
+                </p>
+<button class="mt-md bg-primary-container text-on-surface border-2 border-on-surface px-lg py-4 font-label-bold text-label-bold uppercase hard-shadow-pink transition-all">
+                    Start a Project
+                </button>
+</div>
+<div class="md:col-span-5 relative mt-lg md:mt-0">
+<div class="border-2 border-on-surface overflow-hidden relative group">
+<img class="w-full h-[600px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A candid, high-contrast photograph of a diverse team of young creative professionals collaborating in a brightly lit, modern industrial studio. The aesthetic is clean and high-key with deep black shadows, matching an editorial magazine style. They are surrounded by sketches, digital tablets, and vibrant mood boards. The atmosphere is energetic, focused, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrICNepdIlAwmNdmAjldZsjttrXyfSBU1W4iNvGIYgrG6inwqJDaILE9DoUJS5wJYYj04MHd9GMk75S4LKsRgX0bidrZ6hkMdnkAjk0DDjZ75FLne9tixVDY05OTF3phtnzBUJdeW3jOMx6zPzt4siL--NpczrW3H1YsBUWLFswY7CCwqEaVgmQzjy7JPhvz8CkYvlTARi7ClhCx1vE9L_prnwf9wNTNBsdqTlS2pmfyK64K5EDBtFm90WnPUwSGrSXCofXxMq79y7"/>
+</div>
+<!-- Circular Badge -->
+<div class="absolute -bottom-8 -left-8 md:-left-12 bg-secondary text-on-secondary w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-on-surface flex items-center justify-center flex-col text-center rotate-12 hard-shadow-black">
+<span class="font-display-lg text-headline-md md:text-headline-lg block">20+</span>
+<span class="font-label-bold text-[10px] md:text-xs uppercase tracking-tighter">CREATIVES ON DECK</span>
+</div>
+</div>
+</section>
+<!-- Section 3: Clients -->
+<section class="bg-on-surface grain-on-dark py-lg border-y-2 border-on-surface overflow-hidden">
+<div class="px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto flex items-center gap-xl whitespace-nowrap animate-infinite-scroll">
+<span class="material-symbols-outlined text-background text-[40px]">arrow_forward</span>
+<span class="font-headline-lg text-background opacity-50 font-black">VOLVO</span>
+<span class="font-headline-lg text-background opacity-50 font-black">ADIDAS</span>
+<span class="font-headline-lg text-background opacity-50 font-black">NIKE</span>
+<span class="font-headline-lg text-background opacity-50 font-black">PORSCHE</span>
+<span class="font-headline-lg text-background opacity-50 font-black">SPOTIFY</span>
+<span class="font-headline-lg text-background opacity-50 font-black">SONY</span>
+<span class="material-symbols-outlined text-background text-[40px]">arrow_forward</span>
+</div>
+</section>
+<!-- Section 4: The Work -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<div class="flex justify-between items-end mb-lg">
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-on-surface uppercase">The Work.</h2>
+<span class="material-symbols-outlined text-[64px] text-secondary">north_east</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Project 1: Yellow -->
+<div class="flex flex-col gap-sm group">
+<div class="aspect-[4/5] bg-primary-container border-2 border-on-surface p-md flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover border-2 border-on-surface grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105" data-alt="A sleek, minimalist tech product mockup presented against a vibrant solid yellow background. The lighting is studio-perfect with sharp directional shadows, emphasizing the product's clean lines and high-end industrial design. The overall look is modern, punchy, and professional with a high-contrast editorial feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-8nMgATtxy5v0H2cGqA3W0VLcTUcK6-JuH73urWETHEw3gnhKpchoUT3ZjCwnC9qb2h7gUKxHsWaWvkflVQu1uHY12WkNGdLCPUyxPZjWl8L7-FWi5QGvSL6Op-QHm0fm02JWXaRBtgG1mSxrCElljJdPdipy6y5SfvzOAQQ-aEbXM2MFgX9UilyWYvR6Xz1skK7LZegUESWv7a2NavJYhHc5quO4XpxBz-rBAu88XGh6D2jvT1SYTkM9Bmdnp3Ht2tbFXI5Brjbk"/>
+</div>
+<div class="flex justify-between items-start pt-sm border-t-2 border-on-surface">
+<div>
+<h3 class="font-headline-md text-headline-md">TECHNO-LOGIC</h3>
+<p class="font-label-bold text-on-surface-variant uppercase">BRANDING / UI DESIGN</p>
+</div>
+<p class="font-body-md">2024</p>
+</div>
+</div>
+<!-- Project 2: Pink -->
+<div class="flex flex-col gap-sm group">
+<div class="aspect-[4/5] bg-secondary border-2 border-on-surface p-md flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover border-2 border-on-surface grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105" data-alt="A sophisticated fashion photography piece featuring bold makeup and futuristic apparel, set against a solid hot pink background. The lighting is dramatic and artistic, creating deep black shadows and bright highlights that pop against the saturated backdrop. The style is highly editorial and avant-garde." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn5om5cSiBolBYnZaTB-4LDkgqe484myfqxR73Tz2mmWpRg51OrGoScyhXeNHPWd0-uOmNZUHDi5sH_gIoJ2-uJ7o34d7Ykb2svSOON2S6UUxLJXdwwyoS2V_f1iyOD3bs0cAgkNw8Q1DeXtMQQsLVEfQV793L9D39gJH_bHyuNLIRRL4UEvIgvRaiZu8DRj-2ICI4urllj_5uJlVgvalOUIp1Js0CNk0crE5QKaUTPWD2WZ9h1Atvhm-crXJCQGkHCscYTrrIRJQs"/>
+</div>
+<div class="flex justify-between items-start pt-sm border-t-2 border-on-surface">
+<div>
+<h3 class="font-headline-md text-headline-md">VOGUE VIBE</h3>
+<p class="font-label-bold text-on-surface-variant uppercase">CAMPAIGN / CONTENT</p>
+</div>
+<p class="font-body-md">2023</p>
+</div>
+</div>
+<!-- Project 3: Teal -->
+<div class="flex flex-col gap-sm group">
+<div class="aspect-[16/9] bg-tertiary-container border-2 border-on-surface p-md flex items-center justify-center md:col-span-2 overflow-hidden">
+<img class="w-full h-full object-cover border-2 border-on-surface grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105" data-alt="A high-end lifestyle brand campaign image featuring luxury accessories arranged in an artistic, geometric layout. The setting is a minimalist architectural space with teal-colored surfaces. The lighting creates clean, sharp lines and professional studio depth. The aesthetic is sophisticated, modern, and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc__Esw_creLubPrZzRHgDFGqIP2orsHjryZiCxY5Z7W2RSuhXsU5JimzcUfDr-uenrOsM8s-Y9Y0dJo4x6qzfRjp_oXHFJ8iuAJwq8u9Y9ScXUwJ4dgk7dFdbs_g_Lr5Q1wCVIjpQujh5GJ2kFlRfPiAZrliL7tmupyNjR2uyawFxmr1lxiwlIHlGFFyDyP3NMmtZ4-UcXGwdb7MpxpQMhrrBSri_7E0vkOKvRhmQ_Z5P-4KQXArFq5kQI3wK8QELepWKT0pUAqRn"/>
+</div>
+<div class="flex justify-between items-start pt-sm border-t-2 border-on-surface">
+<div>
+<h3 class="font-headline-md text-headline-md">AZURE ARCHIVE</h3>
+<p class="font-label-bold text-on-surface-variant uppercase">STRATEGY / DIRECTION</p>
+</div>
+<p class="font-body-md">2024</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Campaign Spotlight -->
+<section class="w-full h-[500px] bg-secondary-container overflow-hidden relative flex items-center justify-center border-y-2 border-on-surface">
+<div class="absolute inset-0 diagonal-stripes opacity-20"></div>
+<div class="relative z-10 text-center px-margin-mobile">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-secondary-container leading-[0.8] mb-md uppercase">
+                    Revolutionizing <br/> Digital <br/> Art
+                </h2>
+<div class="flex gap-sm justify-center">
+<span class="bg-on-surface text-background px-4 py-2 font-label-bold">NEW CAMPAIGN</span>
+<span class="bg-primary-container text-on-surface px-4 py-2 font-label-bold border border-on-surface">OUT NOW</span>
+</div>
+</div>
+<!-- Scribble Decor -->
+<div class="absolute top-10 left-10 md:left-40 rotate-12">
+<span class="material-symbols-outlined text-primary-container text-[120px]">gesture</span>
+</div>
+<div class="absolute bottom-10 right-10 md:right-40 -rotate-45">
+<span class="material-symbols-outlined text-on-secondary-container text-[80px]">star</span>
+</div>
+</section>
+<!-- Section 6: Insights -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<div class="mb-lg">
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-on-surface uppercase mb-sm">Get to know us!</h2>
+<p class="font-body-lg text-body-lg max-w-xl">Deep dives into our process, the industry, and things we just find cool.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white border-2 border-on-surface flex flex-col h-full hover:hard-shadow-black transition-all">
+<div class="h-64 overflow-hidden border-b-2 border-on-surface bg-surface-variant">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A vintage electronics and retro-tech setup featuring old gaming consoles and neon lights, shot with a cinematic, high-contrast editorial style. The image has a textured, grainy feel with vibrant purple and orange color accents. The composition is artistic and nostalgic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgXtzQPhCdZYvJ8eN6wmNiY9Q9z5hSZk_b33achNfx1pQxx0-86AixuvsN3Q7ugX5uhBt_8pxkzduukGUODJZpSenH69d8f8Rfac2CEeqNfXqEnx39H2kNPGtpdrqkVda73wzfszsIEJTNsVplxE6CVGMWfvmjXVpTW0pvfgo5k_WmijsIWOHz7_HzXEgbtdC5pBVhUyu_nxtFT6MFgMunJve_1zVk3pogTxIY1ZgEbKbjHwXZWF4XOIxBupxfePqFD6mAFpyJYwyc"/>
+</div>
+<div class="p-md flex-grow flex flex-col gap-sm">
+<span class="font-label-bold text-secondary uppercase">INSIGHTS / 01</span>
+<h4 class="font-headline-md text-headline-md">The Death of Minimalist Web Design.</h4>
+<p class="font-body-md text-on-surface-variant mt-auto">Why we are moving towards a more expressive, chaotic web experience.</p>
+</div>
+<div class="p-md border-t-2 border-on-surface flex justify-between items-center group">
+<span class="font-label-bold">READ ARTICLE</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-primary-container border-2 border-on-surface flex flex-col h-full hover:hard-shadow-black transition-all transform md:translate-y-base">
+<div class="h-64 overflow-hidden border-b-2 border-on-surface bg-on-surface">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A clean, high-contrast overhead shot of a creative workspace with code displayed on multiple high-definition monitors. The lighting is cool and professional, focusing on the precision and technical skill of digital development. The aesthetic is sharp, modern, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiBYoOqdSOMxlyNyiC5mQQiumv-dAW7cjmdZEvDqfnLOynDeuWZ0y0FRIZpA4x-fHMOLr39-uJP5vOC-zFQqtOhNgwb3KTN43tb3m205XHdnCWimTDEjGdEZFVGu9T4UJnWbR3rtNqseUqu9XkQFjnE9Q9sFJIq32jHMZwq4Ca3ZKj4bZJxKbA4c2pfbuqp9QZkMTG1P8tVWtgEkUDseieZdKw_In4ZIKEwWczWgswyVypO2rH4KKEd4ywpsgO3pBs1V2WJSwVZng6"/>
+</div>
+<div class="p-md flex-grow flex flex-col gap-sm">
+<span class="font-label-bold text-on-surface uppercase">INSIGHTS / 02</span>
+<h4 class="font-headline-md text-headline-md">AI as a Tool, Not a Replacement.</h4>
+<p class="font-body-md text-on-surface mt-auto">How our creatives are leveraging generative tools to push boundaries.</p>
+</div>
+<div class="p-md border-t-2 border-on-surface flex justify-between items-center group">
+<span class="font-label-bold">READ ARTICLE</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border-2 border-on-surface flex flex-col h-full hover:hard-shadow-black transition-all">
+<div class="h-64 overflow-hidden border-b-2 border-on-surface bg-surface-variant">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="Abstract vibrant graphics and typography art piece showcasing bold color combinations of yellow, pink, and black. The lighting is flat but high-key, emphasizing the saturated colors and sharp lines of the design. The overall feel is modern, artistic, and intellectually sharp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnUb2Fk1p9RGTV_B5z-3u5sNpYzNEdBx1fFgr0gpex6CIB-4As62PNRcQJH-QfNr1VZewiOfoYUYUvfoNZZwujpqI1Z5ZgLjDaDlIlkwDq9P5Iz4RSjn-bxIkQ6JD_2wKZGmIiq0bTgWH04azCwNzhcPtdohCUFySYORXRawr8BhohsYhe0rIQyeeAAI-wSYl0I3oLbUeSaEOnLn9wqQ4_ArvXt8gFlFc6l8gIa1g4JGH6DKYS86H2KU_3lbdqzSelOl3-MHL7tkLZ"/>
+</div>
+<div class="p-md flex-grow flex flex-col gap-sm">
+<span class="font-label-bold text-secondary uppercase">INSIGHTS / 03</span>
+<h4 class="font-headline-md text-headline-md">Color Theory in the Age of Chaos.</h4>
+<p class="font-body-md text-on-surface-variant mt-auto">Understanding how saturation affects modern brand recall and emotion.</p>
+</div>
+<div class="p-md border-t-2 border-on-surface flex justify-between items-center group">
+<span class="font-label-bold">READ ARTICLE</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Press -->
+<section class="bg-on-surface grain-on-dark py-lg border-y-2 border-on-surface">
+<div class="px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto text-center">
+<h5 class="font-label-bold text-background uppercase tracking-[0.2em] mb-md opacity-70">AS FEATURED IN</h5>
+<div class="flex flex-wrap justify-center gap-lg items-center opacity-40 hover:opacity-100 transition-opacity">
+<span class="font-headline-md text-background italic font-bold">WIRED</span>
+<span class="font-headline-md text-background font-black">Forbes</span>
+<span class="font-headline-md text-background font-serif">The New York Times</span>
+<span class="font-headline-md text-background font-black tracking-widest">HYPEBEAST</span>
+<span class="font-headline-md text-background font-serif">VOGUE</span>
+</div>
+</div>
+</section>
+<!-- Section 8: Contact -->
+<section class="bg-primary-container py-xl border-b-2 border-on-surface relative overflow-hidden">
+<div class="px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-xl relative z-10">
+<div class="md:col-span-6">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-none mb-md uppercase">Contact <br/> Us!</h2>
+<p class="font-body-lg text-on-surface max-w-md mb-lg">Ready to make something that actually stands out? Don't be a stranger.</p>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-label-bold">TOKYO / SHIBUYA DIST.</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">mail</span>
+<span class="font-label-bold">HELLO@MINIO.STUDIO</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-6">
+<form class="flex flex-col gap-gutter bg-white p-lg border-2 border-on-surface hard-shadow-black">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold uppercase">NAME</label>
+<input class="border-2 border-on-surface p-base focus:border-primary-container focus:ring-0" placeholder="Your Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold uppercase">EMAIL</label>
+<input class="border-2 border-on-surface p-base focus:border-primary-container focus:ring-0" placeholder="hello@company.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold uppercase">SUBJECT</label>
+<select class="border-2 border-on-surface p-base focus:border-primary-container focus:ring-0">
+<option>New Project Proposal</option>
+<option>Collaboration Inquiry</option>
+<option>General Hello</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold uppercase">MESSAGE</label>
+<textarea class="border-2 border-on-surface p-base focus:border-primary-container focus:ring-0" placeholder="Tell us everything..." rows="4"></textarea>
+</div>
+<button class="bg-on-surface text-background font-label-bold uppercase py-4 border-2 border-on-surface hover:bg-secondary hover:text-white transition-all active:opacity-80" type="submit">
+                            SEND MESSAGE
+                        </button>
+</form>
+</div>
+</div>
+<!-- Decorative Large Arrow -->
+<div class="absolute -bottom-20 -right-20 opacity-10">
+<span class="material-symbols-outlined text-[400px]">south_east</span>
+</div>
+</section>
+</main>
+<!-- Section 9: Footer -->
+<footer class="bg-on-surface grain-on-dark text-background min-h-[400px] flex flex-col justify-between">
+<div class="p-margin-mobile md:p-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-[1440px] mx-auto w-full pt-xl">
+<div class="md:col-span-6">
+<div class="font-headline-lg text-headline-lg font-black text-primary-fixed mb-md">
+                    CREATIVE.AGENCY
+                </div>
+<p class="font-body-lg text-inverse-on-surface max-w-sm">
+                    Crafting defiant digital experiences for the next generation of global brands.
+                </p>
+</div>
+<div class="md:col-span-2">
+<h6 class="font-label-bold text-primary-fixed uppercase mb-sm">LINKS</h6>
+<ul class="flex flex-col gap-xs font-body-md text-inverse-on-surface">
+<li class="hover:text-primary-fixed transition-all cursor-pointer">Work</li>
+<li class="hover:text-primary-fixed transition-all cursor-pointer">Studio</li>
+<li class="hover:text-primary-fixed transition-all cursor-pointer">Careers</li>
+<li class="hover:text-primary-fixed transition-all cursor-pointer">Journal</li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h6 class="font-label-bold text-primary-fixed uppercase mb-sm">SOCIAL</h6>
+<ul class="flex flex-col gap-xs font-body-md text-inverse-on-surface">
+<li class="hover:text-secondary-fixed transition-all cursor-pointer underline underline-offset-8">Instagram</li>
+<li class="hover:text-secondary-fixed transition-all cursor-pointer">LinkedIn</li>
+<li class="hover:text-secondary-fixed transition-all cursor-pointer">Behance</li>
+<li class="hover:text-secondary-fixed transition-all cursor-pointer">Twitter</li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h6 class="font-label-bold text-primary-fixed uppercase mb-sm">OFFICE</h6>
+<p class="font-body-md text-inverse-on-surface">
+                    1-2-3 Shibuya, Tokyo<br/>
+                    Japan 150-0002
+                </p>
+</div>
+</div>
+<div class="p-margin-mobile md:p-margin-desktop border-t-2 border-outline-variant max-w-[1440px] mx-auto w-full flex flex-col md:flex-row justify-between items-center py-md gap-md">
+<div class="font-label-bold text-label-bold uppercase opacity-60">
+                © 2024 CREATIVE AGENCY. ALL RIGHTS RESERVED.
+            </div>
+<div class="flex gap-md font-label-bold text-label-bold uppercase">
+<a class="hover:text-primary-fixed transition-all" href="#">Privacy Policy</a>
+<a class="hover:text-primary-fixed transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>
