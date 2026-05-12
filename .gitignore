@@ -26,3 +26,4 @@ dist-ssr
 # Video output
 video/out/
 video/node_modules/
+video/chrome/
